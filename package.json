@@ -1,10 +1,11 @@
 {
   "name": "clawd-cards",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Animated Clawd scenes for your Discord card, synced to what Claude Code is doing",
   "license": "MIT",
   "type": "module",
   "repository": "github:obyeshaji/clawd-cards",
+  "main": "src/cli.mjs",
   "bin": { "clawd-cards": "src/cli.mjs" },
   "files": ["src/*.mjs"],
   "engines": { "node": ">=18" },

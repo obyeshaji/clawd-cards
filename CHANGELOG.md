@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Install by cloning the repo and running `node clawd-cards install`. npm 12 blocks installing straight from GitHub, so the `npx` command from 1.1.0 fails there.
+
 ## 1.1.0
 
 - Install, update, check and remove with one command on macOS, Windows and Linux.

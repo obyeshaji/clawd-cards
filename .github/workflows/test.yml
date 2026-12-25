@@ -30,8 +30,13 @@ jobs:
         run: CLAUDE_RPC_DIR="$(node -p "require('path').resolve('../rpc/node_modules/claude-rpc')")" node test/e2e.mjs
         env:
           CLAWD_CARDS_HOLD_MS: 2000
-      - name: Run it the way npx does
-        run: npm pack --silent && npx --yes ./clawd-cards-*.tgz --help
+      - name: Run the command from the README
+        run: |
+          cd .. && git clone --quiet clawd-cards fresh/clawd-cards && cd fresh
+          node clawd-cards --help | grep "node clawd-cards install"
+          mkdir -p "$(node --input-type=module -e "import { configDir } from './clawd-cards/src/paths.mjs'; console.log(configDir())")"
+          node clawd-cards install
+          node clawd-cards uninstall
   art:
     runs-on: ubuntu-latest
     timeout-minutes: 5

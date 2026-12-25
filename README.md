@@ -106,18 +106,20 @@ npx claude-rpc setup
 **2. Add Clawd.**
 
 ```bash
-npx github:obyeshaji/clawd-cards install
+git clone https://github.com/obyeshaji/clawd-cards.git
+node clawd-cards install
 ```
 
 That's it. Use Claude Code with the Discord desktop app open, and Clawd shows up. It starts again by itself every time you log in.
 
 | Command | What it does |
 |---|---|
-| `npx github:obyeshaji/clawd-cards status` | Checks every part and tells you how to fix what's broken |
-| `npx github:obyeshaji/clawd-cards install` | Installs, or updates to the latest version |
-| `npx github:obyeshaji/clawd-cards uninstall` | Removes it and puts your previous card back |
+| `node clawd-cards status` | Checks every part and tells you how to fix what's broken |
+| `node clawd-cards uninstall` | Removes it and puts your previous card back |
 
-Add `--no-autostart` to `install` if you don't want a login item.
+Run these from the folder you cloned into. Add `--no-autostart` to `install` if you don't want a login item.
+
+To update, run `git -C clawd-cards pull` and then `node clawd-cards install` again.
 
 ### What it works with
 
@@ -140,7 +142,7 @@ https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/cooking.gif
 
 ## Troubleshooting
 
-Start with `npx github:obyeshaji/clawd-cards status`.
+Start with `node clawd-cards status`.
 
 - **Nothing shows on Discord.** Open the desktop app and turn on activity sharing under Activity Privacy in Discord's settings. `claude-rpc doctor` checks the connection.
 - **A plain "Claude" card with a question mark shows instead.** Discord is detecting the Claude app by itself. Turn off detection for Claude under Registered Games in Discord's settings.

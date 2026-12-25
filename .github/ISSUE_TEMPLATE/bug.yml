@@ -12,7 +12,7 @@ body:
     id: status
     attributes:
       label: Output of the status command
-      description: "Run: npx github:obyeshaji/clawd-cards status"
+      description: "Run: node clawd-cards status"
       render: text
     validations:
       required: true

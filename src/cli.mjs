@@ -236,13 +236,15 @@ async function main() {
   if (command === 'status') return status();
   console.log(`Clawd animations for your Discord card, synced to what Claude Code is doing.
 
-  clawd-cards install                  add them to your claude-rpc card
-  clawd-cards install --no-autostart   same, but only until you log out
-  clawd-cards status                   check that everything is working
-  clawd-cards uninstall                go back to your previous card`);
+  node clawd-cards install                  add them to your claude-rpc card
+  node clawd-cards install --no-autostart   same, but only until you log out
+  node clawd-cards status                   check that everything is working
+  node clawd-cards uninstall                go back to your previous card`);
   if (command && !/^(-h|--help|help)$/.test(command)) process.exitCode = 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+// True for `node src/cli.mjs`, for `node path/to/clawd-cards`, and through npm's links.
+const started = process.argv[1] && existsSync(process.argv[1]) ? realpathSync(process.argv[1]) : '';
+if (started && [started, join(started, 'src', 'cli.mjs')].some((f) => pathToFileURL(f).href === import.meta.url)) {
   main().catch((e) => { console.error(`Error: ${e.message}`); process.exit(1); });
 }
