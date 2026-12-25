@@ -136,39 +136,9 @@ WSL and Discord installed through Flatpak or Snap haven't been tested. If you tr
 
 **[Download all 24 as a ZIP](https://github.com/obyeshaji/clawd-cards/releases/download/v1.1.1/clawd-gifs.zip)**, or click any animation in the [gallery](#gallery) to open it. Each one is 480 x 480 with a transparent background.
 
-To use one by link, on a website or in another Discord tool, copy its address:
+To use one by link, on a website or in another Discord tool, right-click its name and copy the address:
 
-<details>
-<summary><b>Links to all 24</b></summary>
-
-```
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/brewing.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/compacting.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/conjuring.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/cooking.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/crafting.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/deciphering.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/forging.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/galaxy-braining.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/herding.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/juggling.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/moonwalking.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/noodling.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/orbiting.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/percolating.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/perusing.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/pondering.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/puzzling.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/shipping.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/sleeping.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/spelunking.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/surfing.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/tinkering.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/waiting.gif
-https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/whirring.gif
-```
-
-</details>
+[brewing](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/brewing.gif) · [compacting](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/compacting.gif) · [conjuring](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/conjuring.gif) · [cooking](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/cooking.gif) · [crafting](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/crafting.gif) · [deciphering](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/deciphering.gif) · [forging](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/forging.gif) · [galaxy-braining](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/galaxy-braining.gif) · [herding](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/herding.gif) · [juggling](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/juggling.gif) · [moonwalking](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/moonwalking.gif) · [noodling](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/noodling.gif) · [orbiting](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/orbiting.gif) · [percolating](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/percolating.gif) · [perusing](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/perusing.gif) · [pondering](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/pondering.gif) · [puzzling](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/puzzling.gif) · [shipping](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/shipping.gif) · [sleeping](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/sleeping.gif) · [spelunking](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/spelunking.gif) · [surfing](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/surfing.gif) · [tinkering](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/tinkering.gif) · [waiting](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/waiting.gif) · [whirring](https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/whirring.gif)
 
 ## Troubleshooting
 
