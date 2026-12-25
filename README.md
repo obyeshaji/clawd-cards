@@ -194,6 +194,8 @@ To add a scene, write a function in [`src/draw.py`](src/draw.py), add it to `SCE
 | [`src/cli.mjs`](src/cli.mjs) | The install, status and uninstall commands |
 | [`src/art.py`](src/art.py) | Draws the banner and demo on this page (macOS fonts) |
 
+Using Codex instead? See [Codex Cards](https://github.com/obyeshaji/codex-cards).
+
 ## Credits and license
 
 The code and drawings are under the [MIT license](LICENSE). The Discord connection is [claude-rpc](https://github.com/rar-file/claude-rpc) by rar-file.
