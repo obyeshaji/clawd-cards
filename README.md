@@ -128,7 +128,7 @@ Add `--no-autostart` to `install` if you don't want a login item.
 | Discord | The desktop app. Discord in a browser can't receive the card. |
 | Needs | Node 18 or newer, and Git |
 
-Inside WSL, the card also needs a bridge to Discord on Windows. See the claude-rpc docs.
+WSL and Discord installed through Flatpak or Snap haven't been tested. If you try one, please open an issue and say how it went.
 
 ### Just want the GIFs?
 
