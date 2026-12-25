@@ -1,4 +1,4 @@
-"""Draws the README banner and card demo into assets/. Usage: python3 src/art.py"""
+"""Draws the README banner, card demo and share image into assets/. Usage: python3 src/art.py"""
 import colorsys
 from pathlib import Path
 
@@ -115,9 +115,35 @@ def card():
     save(frames, "card.gif", 160)
 
 
+def social():
+    """The 1280 x 640 image shown when the repo is shared (set in the repo's settings)."""
+    W, H, S = 320, 160, 4
+    im = Image.new("RGB", (W, H), (24, 22, 30))
+    d = ImageDraw.Draw(im)
+    for i in range(90):
+        x, y, glow = (i * 73 + 11) % W, (i * 47 + 5) % 96, 80 + (i * 29) % 110
+        d.point((x, y), (glow, glow - 8, min(255, glow + 25)))
+    title = "CLAWD CARDS"
+    x0 = (W - (len(title) * 6 - 1) * 4) // 2
+    for dx, dy, shade in ((1, 1, True), (0, 0, False)):
+        for _, x, y in cells(title):
+            r, g, b = colorsys.hsv_to_rgb(0.045 + 0.075 * (6 - y) / 6, 0.68, 0.98)
+            c = (92, 44, 34) if shade else (int(r * 255), int(g * 255), int(b * 255))
+            d.rectangle([x0 + x * 4 + dx, 16 + y * 4 + dy, x0 + x * 4 + 3 + dx, 16 + y * 4 + 3 + dy], fill=c)
+    for row, text in enumerate(("CLAUDE CODE ON DISCORD", "NOW ANIMATED")):
+        sx = (W - (len(text) * 6 - 1)) // 2
+        for _, x, y in cells(text):
+            d.point((sx + x, 54 + row * 12 + y), (196, 190, 210) if row == 0 else (252, 190, 100))
+    for i, (n, t) in enumerate((("cooking", 5), ("conjuring", 7), ("galaxy-braining", 5), ("surfing", 6), ("spelunking", 5), ("shipping", 6))):
+        art, m = scene(n, t, 48)
+        im.paste(art, (8 + i * 51, 96), m)
+    im.resize((W * S, H * S), Image.NEAREST).save(ASSETS / "social.png", optimize=True)
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     banner()
     card()
+    social()
     for p in sorted(ASSETS.glob("*.gif")):
         print(p.name, Image.open(p).size, f"{p.stat().st_size // 1024} KB")
