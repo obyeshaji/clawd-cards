@@ -6,7 +6,7 @@ import { homedir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BASE, FIXED, SCENES, SUFFIX, applyScene, updateConfig } from './card-sync.mjs';
-import { configDir, stateDir } from './paths.mjs';
+import { configDir, stateDir, stateDirs } from './paths.mjs';
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const DIR = configDir();
@@ -15,6 +15,7 @@ const OURS = join(DIR, 'clawd-cards'); // everything we add lives here
 const BACKUP = join(OURS, 'config-before.json');
 const SCRIPT = join(OURS, 'card-sync.mjs');
 const PID = join(OURS, 'sync.pid');
+const STATE_DIR = join(OURS, 'state-dir');
 const LABEL = 'clawd-cards.sync';
 const RUN_KEY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run';
 const plist = join(homedir(), 'Library', 'LaunchAgents', `${LABEL}.plist`);
@@ -185,6 +186,7 @@ async function install({ autostart }) {
   await save(dress);
   copyFileSync(join(SRC, 'card-sync.mjs'), SCRIPT);
   copyFileSync(join(SRC, 'paths.mjs'), join(OURS, 'paths.mjs'));
+  writeFileSync(STATE_DIR, stateDir());
   rmSync(PID, { force: true });
   let how = 'started for now only';
   if (autostart) how = addAutostart(stableNode()) || 'started, but could not be added to login';
@@ -218,7 +220,7 @@ async function status() {
   try { config = read(CONFIG); } catch { /* reported above */ }
   line(String(config.statusAssets?.working).startsWith(BASE), 'card uses the Clawd animations', 'Run the install command again.');
   line(running(), 'sync is running', 'Run the install command again.');
-  line(alive(join(stateDir(), 'daemon.pid')), 'claude-rpc is running', 'Run: claude-rpc start');
+  line(stateDirs(STATE_DIR).some((d) => alive(join(d, 'daemon.pid'))), 'claude-rpc is running', 'Run: claude-rpc start');
   let reach = false;
   try { reach = (await fetch(`${BASE}/cooking.gif`, { method: 'HEAD', signal: AbortSignal.timeout(8000) })).ok; } catch { /* offline */ }
   line(reach, 'images are reachable', 'cdn.jsdelivr.net may be blocked on this network.');

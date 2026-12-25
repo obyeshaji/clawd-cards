@@ -2,8 +2,9 @@
 // It changes the current user's claude-rpc settings, so it only runs in CI or in a
 // throwaway home folder (CLAWD_CARDS_E2E=1).
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SCENES } from '../src/card-sync.mjs';
@@ -51,6 +52,16 @@ state('WebSearch', { Edit: 1, WebSearch: 1 });
 await shows('web');
 state(null, { Edit: 1, WebSearch: 1, Read: 1 });
 await shows('read');
+
+// The copy started at login may get another temp folder. It must still follow the session.
+const elsewhere = mkdtempSync(join(tmpdir(), 'other-temp-'));
+const pidPath = join(configDir(), 'clawd-cards', 'sync.pid');
+const old = readFileSync(pidPath, 'utf8');
+spawn(process.execPath, [join(configDir(), 'clawd-cards', 'card-sync.mjs'), 'run'], { detached: true, stdio: 'ignore', env: { ...process.env, TMPDIR: elsewhere, TEMP: elsewhere, TMP: elsewhere } }).unref();
+for (let i = 0; i < 40 && readFileSync(pidPath, 'utf8') === old; i++) await sleep(250);
+assert.notEqual(readFileSync(pidPath, 'utf8'), old, 'a new copy must take over');
+state('Agent', { Edit: 1, WebSearch: 1, Read: 1, Agent: 1 });
+await shows('agents');
 
 // Render through the real claude-rpc when it is available.
 if (process.env.CLAUDE_RPC_DIR) {

@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync, renameSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { stateDir } from './paths.mjs';
+import { stateDirs } from './paths.mjs';
 
 export const BASE = 'https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs';
 export const SUFFIX = ' with {modelPretty}';
@@ -78,14 +78,15 @@ export function updateConfig(path, change) {
 
 // Same rule as claude-rpc: stay on the shown session while it is active.
 let shown = null;
-function activeState() {
-  const dir = stateDir();
-  if (!existsSync(dir)) return null;
-  let files = readdirSync(dir).filter((f) => /^state-.+\.json$/.test(f));
-  if (!files.length) files = ['state.json']; // older claude-rpc versions
+function activeState(dirs) {
   const list = [];
-  for (const f of files) {
-    try { list.push({ id: f, ...JSON.parse(readFileSync(join(dir, f), 'utf8')) }); } catch { /* missing or mid-write */ }
+  for (const dir of dirs) {
+    if (!existsSync(dir)) continue;
+    let files = readdirSync(dir).filter((f) => /^state-.+\.json$/.test(f));
+    if (!files.length) files = ['state.json']; // older claude-rpc versions
+    for (const f of files) {
+      try { list.push({ id: join(dir, f), ...JSON.parse(readFileSync(join(dir, f), 'utf8')) }); } catch { /* missing or mid-write */ }
+    }
   }
   const open = list.filter((s) => !s.claudeClosed).sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0));
   const state = open.find((s) => s.id === shown && Date.now() - (s.lastActivity || 0) < 60_000) || open[0] || null;
@@ -117,13 +118,14 @@ function run(dir) {
   // Any other read error is temporary (Windows virus scanners lock new files), so keep going.
   const current = () => { try { return readFileSync(pidFile, 'utf8') === String(process.pid); } catch (e) { return e.code !== 'ENOENT'; } };
   const log = join(dir, 'sync.log'); // the latest problem, shown by `clawd-cards status`
+  const dirs = stateDirs(join(dir, 'state-dir'));
   const track = makeTracker();
   const slots = { working: { at: 0 }, thinking: { at: 0 } };
   let lastError = '';
   const tick = () => {
     if (!current()) process.exit(0);
     try {
-      const state = activeState();
+      const state = activeState(dirs);
       if (!state || Date.now() - (state.lastActivity || 0) > QUIET_MS) return;
       const want = { working: track(state), thinking: 'thinking' };
       const due = [];
