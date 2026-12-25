@@ -7,8 +7,9 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/obyeshaji/clawd-cards/actions/workflows/test.yml"><img src="https://github.com/obyeshaji/clawd-cards/actions/workflows/test.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="#gallery"><img src="https://img.shields.io/badge/animations-24-de7d58?style=flat-square" alt="24 animations"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/installer-macOS-5c98ec?style=flat-square" alt="macOS installer"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/runs%20on-macOS%20%7C%20Windows%20%7C%20Linux-5c98ec?style=flat-square" alt="Runs on macOS, Windows and Linux"></a>
   <a href="https://github.com/rar-file/claude-rpc"><img src="https://img.shields.io/badge/works%20with-claude--rpc-a474e4?style=flat-square" alt="Works with claude-rpc"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-68c46c?style=flat-square" alt="MIT license"></a>
 </p>
@@ -96,15 +97,38 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 ## Install
 
-You need macOS, Node 18 or newer, the Discord desktop app, and [claude-rpc](https://github.com/rar-file/claude-rpc), which puts Claude Code on your Discord profile.
+**1. Set up [claude-rpc](https://github.com/rar-file/claude-rpc)**, which puts Claude Code on your Discord profile. Skip this if you already use it.
 
 ```bash
 npx claude-rpc setup
-git clone https://github.com/obyeshaji/clawd-cards.git
-cd clawd-cards && ./install.sh
 ```
 
-The installer saves your current claude-rpc settings, replaces the card's text and images, and adds a small background process that starts at login. `./uninstall.sh` removes it and puts your saved settings back.
+**2. Add Clawd.**
+
+```bash
+npx github:obyeshaji/clawd-cards install
+```
+
+That's it. Use Claude Code with the Discord desktop app open, and Clawd shows up. It starts again by itself every time you log in.
+
+| Command | What it does |
+|---|---|
+| `npx github:obyeshaji/clawd-cards status` | Checks every part and tells you how to fix what's broken |
+| `npx github:obyeshaji/clawd-cards install` | Installs, or updates to the latest version |
+| `npx github:obyeshaji/clawd-cards uninstall` | Removes it and puts your previous card back |
+
+Add `--no-autostart` to `install` if you don't want a login item.
+
+### What it works with
+
+| | Supported |
+|---|---|
+| Systems | macOS, Windows and Linux. Every change is installed and tested on all three. |
+| Claude Code | The terminal, and the Code tab in the Claude desktop app. Regular Claude chats don't report activity. |
+| Discord | The desktop app. Discord in a browser can't receive the card. |
+| Needs | Node 18 or newer, and Git |
+
+Inside WSL, the card also needs a bridge to Discord on Windows. See the claude-rpc docs.
 
 ### Just want the GIFs?
 
@@ -114,7 +138,14 @@ They work anywhere that takes an image link. Each one is 480 x 480 with a transp
 https://cdn.jsdelivr.net/gh/obyeshaji/clawd-cards@v1.0.0/gifs/cooking.gif
 ```
 
-On Windows or Linux, you can put these links under `statusAssets` in your claude-rpc config. You get one animation per status, without the per-tool sync.
+## Troubleshooting
+
+Start with `npx github:obyeshaji/clawd-cards status`.
+
+- **Nothing shows on Discord.** Open the desktop app and turn on activity sharing under Activity Privacy in Discord's settings. `claude-rpc doctor` checks the connection.
+- **A plain "Claude" card with a question mark shows instead.** Discord is detecting the Claude app by itself. Turn off detection for Claude under Registered Games in Discord's settings.
+- **The card disappears when Claude is idle.** claude-rpc hides it after a short pause. To keep it up for 30 minutes, add `"idleWhenOpen": true` and `"staleSessionMin": 30` to your claude-rpc `config.json`.
+- **It stopped after a Node update.** Run `npx claude-rpc setup`, then install Clawd again.
 
 ## How it works
 
@@ -134,7 +165,11 @@ Each scene stays up for at least 12 seconds. If Claude keeps doing the same thin
 
 ## Privacy
 
-The card shows the general kind of activity and your usage totals. The installer removes project names, file names, commit messages and tool names from the card text, and turns off the button that links to your repo. The sync runs on your machine and makes no network requests; Discord loads the images from jsDelivr.
+The card shows the general kind of activity and your usage totals. The installer removes project names, file names, commit messages and tool names from the card text, and turns off the button that links to your repo.
+
+The sync runs on your machine, sends nothing anywhere and has no dependencies. Discord loads the images from jsDelivr.
+
+claude-rpc is a separate project with its own choices. Its setup offers to publish a public profile, which you can decline, and it sends anonymous usage totals unless you run `claude-rpc community off`.
 
 ## Make your own
 
@@ -144,16 +179,17 @@ Every scene is a short Python function that draws on a 48 x 48 grid.
 pip install pillow
 python3 src/draw.py            # draw every scene
 python3 src/draw.py cooking    # draw one
-npm test                       # check the sync and that every image exists
+npm test                       # check the sync and every image
 ```
 
-To add a scene, write a function in [`src/draw.py`](src/draw.py), add it to `SCENES`, then pair it with some text in [`src/card-sync.mjs`](src/card-sync.mjs). To use your own images on the card, host them somewhere public and change `BASE` in that file.
+To add a scene, write a function in [`src/draw.py`](src/draw.py), add it to `SCENES`, then pair it with some text in [`src/card-sync.mjs`](src/card-sync.mjs). To use your own images on the card, host them somewhere public and change `BASE` in that file. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
 
 | Path | What it is |
 |---|---|
 | [`gifs/`](gifs) | The 24 animations |
 | [`src/draw.py`](src/draw.py) | Draws the animations |
 | [`src/card-sync.mjs`](src/card-sync.mjs) | Matches the card to what Claude is doing |
+| [`src/cli.mjs`](src/cli.mjs) | The install, status and uninstall commands |
 | [`src/art.py`](src/art.py) | Draws the banner and demo on this page (macOS fonts) |
 
 ## Credits and license
