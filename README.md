@@ -25,10 +25,10 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/cooking.gif" width="130" alt="Clawd: Cooking up code"><br><sub><b>Cooking up code</b></sub></td>
-    <td align="center" width="160"><img src="gifs/forging.gif" width="130" alt="Clawd: Forging edits"><br><sub><b>Forging edits</b></sub></td>
-    <td align="center" width="160"><img src="gifs/crafting.gif" width="130" alt="Clawd: Crafting code"><br><sub><b>Crafting code</b></sub></td>
-    <td align="center" width="160"><img src="gifs/brewing.gif" width="130" alt="Clawd: Brewing code"><br><sub><b>Brewing code</b></sub></td>
+    <td align="center"><img src="gifs/cooking.gif" width="112" alt="Clawd: Cooking up code"><br><sub><b>Cooking up code</b></sub></td>
+    <td align="center"><img src="gifs/forging.gif" width="112" alt="Clawd: Forging edits"><br><sub><b>Forging edits</b></sub></td>
+    <td align="center"><img src="gifs/crafting.gif" width="112" alt="Clawd: Crafting code"><br><sub><b>Crafting code</b></sub></td>
+    <td align="center"><img src="gifs/brewing.gif" width="112" alt="Clawd: Brewing code"><br><sub><b>Brewing code</b></sub></td>
   </tr>
 </table>
 
@@ -36,9 +36,9 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/spelunking.gif" width="130" alt="Clawd: Spelunking files"><br><sub><b>Spelunking files</b></sub></td>
-    <td align="center" width="160"><img src="gifs/perusing.gif" width="130" alt="Clawd: Perusing files"><br><sub><b>Perusing files</b></sub></td>
-    <td align="center" width="160"><img src="gifs/deciphering.gif" width="130" alt="Clawd: Deciphering code"><br><sub><b>Deciphering code</b></sub></td>
+    <td align="center"><img src="gifs/spelunking.gif" width="112" alt="Clawd: Spelunking files"><br><sub><b>Spelunking files</b></sub></td>
+    <td align="center"><img src="gifs/perusing.gif" width="112" alt="Clawd: Perusing files"><br><sub><b>Perusing files</b></sub></td>
+    <td align="center"><img src="gifs/deciphering.gif" width="112" alt="Clawd: Deciphering code"><br><sub><b>Deciphering code</b></sub></td>
   </tr>
 </table>
 
@@ -46,9 +46,9 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/tinkering.gif" width="130" alt="Clawd: Tinkering"><br><sub><b>Tinkering</b></sub></td>
-    <td align="center" width="160"><img src="gifs/conjuring.gif" width="130" alt="Clawd: Conjuring commands"><br><sub><b>Conjuring commands</b></sub></td>
-    <td align="center" width="160"><img src="gifs/whirring.gif" width="130" alt="Clawd: Whirring"><br><sub><b>Whirring</b></sub></td>
+    <td align="center"><img src="gifs/tinkering.gif" width="112" alt="Clawd: Tinkering"><br><sub><b>Tinkering</b></sub></td>
+    <td align="center"><img src="gifs/conjuring.gif" width="112" alt="Clawd: Conjuring commands"><br><sub><b>Conjuring commands</b></sub></td>
+    <td align="center"><img src="gifs/whirring.gif" width="112" alt="Clawd: Whirring"><br><sub><b>Whirring</b></sub></td>
   </tr>
 </table>
 
@@ -56,10 +56,10 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/percolating.gif" width="130" alt="Clawd: Percolating tests"><br><sub><b>Percolating tests</b></sub></td>
-    <td align="center" width="160"><img src="gifs/surfing.gif" width="130" alt="Clawd: Surfing the web"><br><sub><b>Surfing the web</b></sub></td>
-    <td align="center" width="160"><img src="gifs/orbiting.gif" width="130" alt="Clawd: Orbiting the web"><br><sub><b>Orbiting the web</b></sub></td>
-    <td align="center" width="160"><img src="gifs/herding.gif" width="130" alt="Clawd: Herding agents"><br><sub><b>Herding agents</b></sub></td>
+    <td align="center"><img src="gifs/percolating.gif" width="112" alt="Clawd: Percolating tests"><br><sub><b>Percolating tests</b></sub></td>
+    <td align="center"><img src="gifs/surfing.gif" width="112" alt="Clawd: Surfing the web"><br><sub><b>Surfing the web</b></sub></td>
+    <td align="center"><img src="gifs/orbiting.gif" width="112" alt="Clawd: Orbiting the web"><br><sub><b>Orbiting the web</b></sub></td>
+    <td align="center"><img src="gifs/herding.gif" width="112" alt="Clawd: Herding agents"><br><sub><b>Herding agents</b></sub></td>
   </tr>
 </table>
 
@@ -67,9 +67,9 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/noodling.gif" width="130" alt="Clawd: Noodling"><br><sub><b>Noodling</b></sub></td>
-    <td align="center" width="160"><img src="gifs/juggling.gif" width="130" alt="Clawd: Juggling tools"><br><sub><b>Juggling tools</b></sub></td>
-    <td align="center" width="160"><img src="gifs/moonwalking.gif" width="130" alt="Clawd: Moonwalking"><br><sub><b>Moonwalking</b></sub></td>
+    <td align="center"><img src="gifs/noodling.gif" width="112" alt="Clawd: Noodling"><br><sub><b>Noodling</b></sub></td>
+    <td align="center"><img src="gifs/juggling.gif" width="112" alt="Clawd: Juggling tools"><br><sub><b>Juggling tools</b></sub></td>
+    <td align="center"><img src="gifs/moonwalking.gif" width="112" alt="Clawd: Moonwalking"><br><sub><b>Moonwalking</b></sub></td>
   </tr>
 </table>
 
@@ -77,9 +77,9 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/pondering.gif" width="130" alt="Clawd: Pondering"><br><sub><b>Pondering</b></sub></td>
-    <td align="center" width="160"><img src="gifs/galaxy-braining.gif" width="130" alt="Clawd: Galaxy-braining"><br><sub><b>Galaxy-braining</b></sub></td>
-    <td align="center" width="160"><img src="gifs/puzzling.gif" width="130" alt="Clawd: Puzzling"><br><sub><b>Puzzling</b></sub></td>
+    <td align="center"><img src="gifs/pondering.gif" width="112" alt="Clawd: Pondering"><br><sub><b>Pondering</b></sub></td>
+    <td align="center"><img src="gifs/galaxy-braining.gif" width="112" alt="Clawd: Galaxy-braining"><br><sub><b>Galaxy-braining</b></sub></td>
+    <td align="center"><img src="gifs/puzzling.gif" width="112" alt="Clawd: Puzzling"><br><sub><b>Puzzling</b></sub></td>
   </tr>
 </table>
 
@@ -87,10 +87,10 @@ Claude edits a file and Clawd starts cooking. Claude searches the web and Clawd 
 
 <table>
   <tr>
-    <td align="center" width="160"><img src="gifs/compacting.gif" width="130" alt="Clawd: Compacting context"><br><sub><b>Compacting context</b></sub></td>
-    <td align="center" width="160"><img src="gifs/waiting.gif" width="130" alt="Clawd: Waiting on you"><br><sub><b>Waiting on you</b></sub></td>
-    <td align="center" width="160"><img src="gifs/shipping.gif" width="130" alt="Clawd: Shipped something"><br><sub><b>Shipped something</b></sub></td>
-    <td align="center" width="160"><img src="gifs/sleeping.gif" width="130" alt="Clawd: Idle"><br><sub><b>Idle</b></sub></td>
+    <td align="center"><img src="gifs/compacting.gif" width="112" alt="Clawd: Compacting context"><br><sub><b>Compacting context</b></sub></td>
+    <td align="center"><img src="gifs/waiting.gif" width="112" alt="Clawd: Waiting on you"><br><sub><b>Waiting on you</b></sub></td>
+    <td align="center"><img src="gifs/shipping.gif" width="112" alt="Clawd: Shipped something"><br><sub><b>Shipped something</b></sub></td>
+    <td align="center"><img src="gifs/sleeping.gif" width="112" alt="Clawd: Idle"><br><sub><b>Idle</b></sub></td>
   </tr>
 </table>
 
