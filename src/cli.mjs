@@ -222,6 +222,7 @@ async function status() {
   let reach = false;
   try { reach = (await fetch(`${BASE}/cooking.gif`, { method: 'HEAD', signal: AbortSignal.timeout(8000) })).ok; } catch { /* offline */ }
   line(reach, 'images are reachable', 'cdn.jsdelivr.net may be blocked on this network.');
+  try { console.log(`last sync error: ${tilde(readFileSync(join(OURS, 'sync.log'), 'utf8').trim())}`); } catch { /* none */ }
   if (!ok) process.exitCode = 1;
 }
 

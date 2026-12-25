@@ -114,7 +114,9 @@ function run(dir) {
   const pidFile = join(dir, 'sync.pid');
   writeFileSync(pidFile, String(process.pid));
   // One copy at a time: a newer copy takes over the pid file, uninstall deletes it.
-  const current = () => { try { return readFileSync(pidFile, 'utf8') === String(process.pid); } catch { return false; } };
+  // Any other read error is temporary (Windows virus scanners lock new files), so keep going.
+  const current = () => { try { return readFileSync(pidFile, 'utf8') === String(process.pid); } catch (e) { return e.code !== 'ENOENT'; } };
+  const log = join(dir, 'sync.log'); // the latest problem, shown by `clawd-cards status`
   const track = makeTracker();
   const slots = { working: { at: 0 }, thinking: { at: 0 } };
   let lastError = '';
@@ -141,7 +143,9 @@ function run(dir) {
       if (saved) for (const [status, activity, scene] of due) slots[status] = { at: Date.now(), activity, scene };
       lastError = '';
     } catch (e) {
-      if (e.message !== lastError) console.error(new Date().toISOString(), (lastError = e.message));
+      if (e.message === lastError) return;
+      lastError = e.message;
+      try { writeFileSync(log, `${new Date().toISOString()} ${lastError}\n`); } catch { /* nothing more to do */ }
     }
   };
   tick();

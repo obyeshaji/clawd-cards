@@ -35,6 +35,7 @@ async function shows(activity) {
     }
     await sleep(500);
   }
+  run('status');
   assert.fail(`card never showed "${activity}"`);
 }
 
