@@ -1,0 +1,40 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  install:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos, windows, ubuntu]
+        node: [18, 22, 24]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: node test/unit.mjs
+      - name: Get the real claude-rpc
+        run: npm install --prefix ../rpc --no-save --no-audit --no-fund claude-rpc@latest
+      - name: Install, follow a session, uninstall
+        run: CLAUDE_RPC_DIR="$(node -p "require('path').resolve('../rpc/node_modules/claude-rpc')")" node test/e2e.mjs
+        env:
+          CLAWD_CARDS_HOLD_MS: 2000
+      - name: Run it the way npx does
+        run: npm pack --silent && npx --yes ./clawd-cards-*.tgz --help
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install --quiet pillow && python3 src/draw.py
